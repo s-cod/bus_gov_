@@ -92,7 +92,11 @@ func ProcessFile(filePath string) error {
 	if err != nil {
 		return fmt.Errorf("не удалось создать файл: %w", err)
 	}
-	defer file.Close()
+	defer func() {
+		if err := f.Close(); err != nil {
+			fmt.Println(err.Error())
+		}
+	}()
 
 	if _, err := file.Write([]byte(`<?xml version="1.0" encoding="utf-8"?>` + "\n")); err != nil {
 		return fmt.Errorf("не удалось записать заголовок XML: %w", err)

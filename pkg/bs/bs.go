@@ -18,7 +18,11 @@ func ProcessFile(filePath string) error {
 	if err != nil {
 		return fmt.Errorf("не удалось открыть файл: %w", err)
 	}
-	defer f.Close()
+	defer func() {
+		if err := f.Close(); err != nil {
+			fmt.Println(err.Error())
+		}
+	}()
 
 	rows, err := f.GetRows("Лист 2")
 	if err != nil {
@@ -89,7 +93,11 @@ func ProcessFile(filePath string) error {
 	if err != nil {
 		return fmt.Errorf("не удалось создать файл: %w", err)
 	}
-	defer file.Close()
+	defer func() {
+		if err := f.Close(); err != nil {
+			fmt.Println(err.Error())
+		}
+	}()
 
 	// Записываем заголовок XML вручную
 	if _, err := file.Write([]byte(`<?xml version="1.0" encoding="utf-8"?>` + "\n")); err != nil {

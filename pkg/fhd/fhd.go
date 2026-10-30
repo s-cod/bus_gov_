@@ -29,7 +29,11 @@ func ProcessFile(filePath string) error {
 	if err != nil {
 		return fmt.Errorf("не удалось открыть файл: %w", err)
 	}
-	defer f.Close()
+	defer func() {
+		if err := f.Close(); err != nil {
+			fmt.Println(err.Error())
+		}
+	}()
 	currentTime := time.Now().Format("2006-01-02T15:04:05")
 	year := currentTime[0:4]
 	rows, err := f.GetRows(year)
@@ -166,7 +170,11 @@ func ProcessFile(filePath string) error {
 	if err != nil {
 		return fmt.Errorf("не удалось создать файл: %w", err)
 	}
-	defer file.Close()
+	defer func() {
+		if err := f.Close(); err != nil {
+			fmt.Println(err.Error())
+		}
+	}()
 
 	// Записываем заголовок XML вручную
 	if _, err := file.Write([]byte(`<?xml version="1.0" encoding="utf-8"?>` + "\n")); err != nil {
