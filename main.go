@@ -1,19 +1,18 @@
 package main
 
 import (
-	"bus_gov_go/pkg/bs"
-	"bus_gov_go/pkg/cs"
-	"bus_gov_go/pkg/fhd"
-	"bus_gov_go/pkg/rd"
-
 	"fmt"
 	"os"
 	"path/filepath"
 	"sync"
+
+	"bus_gov_go/pkg/bs"
+	"bus_gov_go/pkg/cs"
+	"bus_gov_go/pkg/fhd"
+	"bus_gov_go/pkg/rd"
 )
 
 func main() {
-
 	args := os.Args
 	fmt.Println(args)
 
@@ -71,6 +70,7 @@ func main() {
 	// Ждем завершения всех работников
 	wg.Wait()
 	fmt.Println("Обработка завершена.")
+
 }
 
 func worker(f func(string) error, fileChan <-chan string, wg *sync.WaitGroup) {
